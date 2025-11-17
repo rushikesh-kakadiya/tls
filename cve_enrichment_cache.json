@@ -1,0 +1,362 @@
+{
+  "CVE-2025-48703": {
+    "cwe_id": "CWE-78",
+    "attack_type": "COMMAND_INJECTION",
+    "test_name": "command_injection_test",
+    "enriched_at": "2025-11-10T20:49:06.411776"
+  },
+  "CVE-2025-11371": {
+    "cwe_id": "CWE-552",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-10T20:49:08.286212"
+  },
+  "CVE-2025-41244": {
+    "cwe_id": "CWE-267",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-10T20:49:09.906049"
+  },
+  "CVE-2025-24893": {
+    "cwe_id": "CWE-95",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-10T20:49:11.640984"
+  },
+  "CVE-2025-6204": {
+    "cwe_id": "CWE-94",
+    "attack_type": "CODE_INJECTION",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-10T20:49:13.293266"
+  },
+  "CVE-2025-6205": {
+    "cwe_id": "CWE-862",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-10T20:49:15.021135"
+  },
+  "CVE-2025-54236": {
+    "cwe_id": "CWE-20",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-10T20:49:16.654299"
+  },
+  "CVE-2025-59287": {
+    "cwe_id": "CWE-502",
+    "attack_type": "UNSAFE_DESERIALIZATION",
+    "test_name": "unsafe_deserialization_test",
+    "enriched_at": "2025-11-10T20:49:18.275734"
+  },
+  "CVE-2025-61932": {
+    "cwe_id": "CWE-940",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-10T20:49:20.165349"
+  },
+  "CVE-2022-48503": {
+    "cwe_id": "NVD-CWE-noinfo",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-10T20:49:21.824231"
+  },
+  "CVE-2025-2746": {
+    "cwe_id": "CWE-288",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-10T20:57:24.352838"
+  },
+  "CVE-2025-2747": {
+    "cwe_id": "CWE-288",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-10T20:57:26.258234"
+  },
+  "CVE-2025-33073": {
+    "cwe_id": "CWE-284",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-10T20:57:27.797201"
+  },
+  "CVE-2025-61884": {
+    "cwe_id": "CWE-22",
+    "attack_type": "PATH_TRAVERSAL",
+    "test_name": "path_traversal_test",
+    "enriched_at": "2025-11-10T20:57:29.400369"
+  },
+  "CVE-2025-54253": {
+    "cwe_id": "CWE-863",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-10T20:57:31.045221"
+  },
+  "CVE-2025-47827": {
+    "cwe_id": "CWE-347",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-10T20:57:32.651005"
+  },
+  "CVE-2025-24990": {
+    "cwe_id": "CWE-822",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-10T20:57:34.502933"
+  },
+  "CVE-2025-59230": {
+    "cwe_id": "CWE-284",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-10T20:57:36.108583"
+  },
+  "CVE-2021-22555": {
+    "cwe_id": "CWE-787",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-10T20:57:42.468767"
+  },
+  "CVE-2010-3962": {
+    "cwe_id": "CWE-416",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-10T20:57:44.351513"
+  },
+  "CVE-2016-7836": {
+    "cwe_id": "CWE-287",
+    "attack_type": "AUTHENTICATION_BYPASS",
+    "test_name": "authentication_bypass_test",
+    "enriched_at": "2025-11-10T21:17:25.975726"
+  },
+  "CVE-2021-43798": {
+    "cwe_id": "CWE-22",
+    "attack_type": "PATH_TRAVERSAL",
+    "test_name": "path_traversal_test",
+    "enriched_at": "2025-11-10T21:17:27.518583"
+  },
+  "CVE-2025-27915": {
+    "cwe_id": "CWE-79",
+    "attack_type": "CROSS_SITE_SCRIPTING",
+    "test_name": "xss_detection",
+    "enriched_at": "2025-11-10T21:17:29.428200"
+  },
+  "CVE-2021-43226": {
+    "cwe_id": "NVD-CWE-noinfo",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-10T21:17:31.027251"
+  },
+  "CVE-2013-3918": {
+    "cwe_id": "CWE-119",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-10T21:17:32.608944"
+  },
+  "CVE-2011-3402": {
+    "cwe_id": "NVD-CWE-noinfo",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-10T21:17:34.213194"
+  },
+  "CVE-2010-3765": {
+    "cwe_id": "CWE-119",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-10T21:17:35.877415"
+  },
+  "CVE-2025-61882": {
+    "cwe_id": "CWE-287",
+    "attack_type": "AUTHENTICATION_BYPASS",
+    "test_name": "authentication_bypass_test",
+    "enriched_at": "2025-11-10T21:17:37.479729"
+  },
+  "CVE-2014-6278": {
+    "cwe_id": "CWE-78",
+    "attack_type": "COMMAND_INJECTION",
+    "test_name": "command_injection_test",
+    "enriched_at": "2025-11-10T21:17:39.052104"
+  },
+  "CVE-2017-1000353": {
+    "cwe_id": "CWE-502",
+    "attack_type": "UNSAFE_DESERIALIZATION",
+    "test_name": "unsafe_deserialization_test",
+    "enriched_at": "2025-11-10T21:17:40.683052"
+  },
+  "CVE-2025-64446": {
+    "cwe_id": "CWE-23",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-17T13:04:18.536967"
+  },
+  "CVE-2025-12480": {
+    "cwe_id": "CWE-284",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-17T13:04:20.204546"
+  },
+  "CVE-2025-62215": {
+    "cwe_id": "CWE-362",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-17T13:04:21.891672"
+  },
+  "CVE-2025-9242": {
+    "cwe_id": "CWE-787",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-17T13:06:07.160035"
+  },
+  "CVE-2025-21042": {
+    "cwe_id": "CWE-787",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-17T13:06:08.688902"
+  },
+  "CVE-2015-7755": {
+    "cwe_id": "CWE-287",
+    "attack_type": "AUTHENTICATION_BYPASS",
+    "test_name": "authentication_bypass_test",
+    "enriched_at": "2025-11-17T13:06:10.265121"
+  },
+  "CVE-2025-21043": {
+    "cwe_id": "CWE-787",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-17T13:06:11.804914"
+  },
+  "CVE-2025-4008": {
+    "cwe_id": "CWE-77",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-17T14:13:02.602918"
+  },
+  "CVE-2025-32463": {
+    "cwe_id": "CWE-829",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-17T14:13:04.179683"
+  },
+  "CVE-2025-59689": {
+    "cwe_id": "CWE-77",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-17T14:13:05.761067"
+  },
+  "CVE-2025-10035": {
+    "cwe_id": "CWE-77",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-17T14:13:07.359588"
+  },
+  "CVE-2025-20352": {
+    "cwe_id": "CWE-121",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-17T14:13:08.910650"
+  },
+  "CVE-2021-21311": {
+    "cwe_id": "CWE-918",
+    "attack_type": "SERVER_SIDE_REQUEST_FORGERY",
+    "test_name": "ssrf_test",
+    "enriched_at": "2025-11-17T14:13:10.522792"
+  },
+  "CVE-2025-20362": {
+    "cwe_id": "CWE-862",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-17T14:15:47.346574"
+  },
+  "CVE-2025-20333": {
+    "cwe_id": "CWE-120",
+    "attack_type": "BUFFER_OVERFLOW",
+    "test_name": "buffer_overflow_test",
+    "enriched_at": "2025-11-17T14:15:48.912690"
+  },
+  "CVE-2025-10585": {
+    "cwe_id": "CWE-843",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-17T14:15:50.430796"
+  },
+  "CVE-2025-5086": {
+    "cwe_id": "CWE-502",
+    "attack_type": "UNSAFE_DESERIALIZATION",
+    "test_name": "unsafe_deserialization_test",
+    "enriched_at": "2025-11-17T14:15:52.007414"
+  },
+  "CVE-2025-38352": {
+    "cwe_id": "CWE-367",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-17T14:15:53.555704"
+  },
+  "CVE-2025-48543": {
+    "cwe_id": "CWE-416",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-17T14:26:44.879381"
+  },
+  "CVE-2025-53690": {
+    "cwe_id": "CWE-502",
+    "attack_type": "UNSAFE_DESERIALIZATION",
+    "test_name": "unsafe_deserialization_test",
+    "enriched_at": "2025-11-17T14:26:46.475628"
+  },
+  "CVE-2023-50224": {
+    "cwe_id": "CWE-290",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-17T14:26:48.097464"
+  },
+  "CVE-2025-9377": {
+    "cwe_id": "CWE-78",
+    "attack_type": "COMMAND_INJECTION",
+    "test_name": "command_injection_test",
+    "enriched_at": "2025-11-17T14:26:49.712716"
+  },
+  "CVE-2020-24363": {
+    "cwe_id": "CWE-306",
+    "attack_type": "MISSING_AUTHENTICATION",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-17T14:26:51.246873"
+  },
+  "CVE-2025-55177": {
+    "cwe_id": "CWE-863",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-17T14:26:52.871846"
+  },
+  "CVE-2025-57819": {
+    "cwe_id": "CWE-89",
+    "attack_type": "SQL_INJECTION",
+    "test_name": "sql_injection_detection",
+    "enriched_at": "2025-11-17T14:30:12.072198"
+  },
+  "CVE-2025-7775": {
+    "cwe_id": "CWE-119",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-17T14:30:13.760984"
+  },
+  "CVE-2025-48384": {
+    "cwe_id": "CWE-59",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-17T14:30:15.526026"
+  },
+  "CVE-2024-8068": {
+    "cwe_id": "CWE-269",
+    "attack_type": "PRIVILEGE_ESCALATION",
+    "test_name": "privilege_escalation_test",
+    "enriched_at": "2025-11-17T14:30:17.318855"
+  },
+  "CVE-2024-8069": {
+    "cwe_id": "CWE-502",
+    "attack_type": "UNSAFE_DESERIALIZATION",
+    "test_name": "unsafe_deserialization_test",
+    "enriched_at": "2025-11-17T15:19:04.203454"
+  },
+  "CVE-2025-43300": {
+    "cwe_id": "CWE-787",
+    "attack_type": "UNKNOWN_VULNERABILITY",
+    "test_name": "generic_vulnerability_scan",
+    "enriched_at": "2025-11-17T15:19:05.969471"
+  }
+}

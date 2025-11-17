@@ -1,0 +1,401 @@
+2025-11-17 15:17:57,983 - __main__ - INFO - ================================================================================
+2025-11-17 15:17:57,983 - __main__ - INFO - THREAT LEARNING SYSTEM
+2025-11-17 15:17:57,983 - __main__ - INFO - Generic Continuous Learning Framework (Paper 3)
+2025-11-17 15:17:57,983 - __main__ - INFO - ================================================================================
+
+2025-11-17 15:17:57,983 - __main__ - INFO - ================================================================================
+2025-11-17 15:17:57,983 - __main__ - INFO - Initializing Threat Learning System
+2025-11-17 15:17:57,986 - __main__ - INFO - (Generic Continuous Learning Framework - Paper 3)
+2025-11-17 15:17:57,986 - __main__ - INFO - ================================================================================
+2025-11-17 15:17:57,986 - __main__ - INFO - 
+[SETUP] Connecting to database...
+2025-11-17 15:17:58,026 - config.database - INFO - Database connection established
+2025-11-17 15:17:58,041 - config.database - INFO -  Database schema initialized successfully
+2025-11-17 15:17:58,041 - __main__ - INFO -  Database connected
+2025-11-17 15:17:58,041 - __main__ - INFO - 
+[SETUP] Initializing data collection modules...
+2025-11-17 15:17:58,041 - modules.data_collection.threat_intel_collector - INFO - Background CVE enrichment worker started
+2025-11-17 15:17:58,041 - modules.data_collection.remediation_tracker - INFO - Remediation tracking tables initialized
+2025-11-17 15:17:58,041 - __main__ - INFO -  Data collection ready
+2025-11-17 15:17:58,041 - __main__ - INFO - 
+[SETUP] Initializing meta-learning modules (with fixes)...
+2025-11-17 15:17:58,041 - modules.meta_learning.drift_detection - INFO - DriftDetector initialized with window_size=20
+2025-11-17 15:17:58,041 - modules.meta_learning.drift_detection - INFO - DriftDetector initialized with window_size=20
+2025-11-17 15:17:58,041 - __main__ - INFO -  Meta-learning ready
+2025-11-17 15:17:58,041 - __main__ - INFO - 
+[SETUP] Initializing task-learning modules (with fixes)...
+2025-11-17 15:17:58,041 - modules.task_learning.test_selection_optimizer - INFO - Initializing test providers...
+2025-11-17 15:17:58,041 - modules.task_learning.test_selection_optimizer - INFO -  OWASP ZAP is available
+2025-11-17 15:17:58,041 - modules.task_learning.test_selection_optimizer - INFO -  Registered: OWASPZAPProvider
+2025-11-17 15:17:58,041 - modules.task_learning.test_selection_optimizer - INFO -  Registered: SSLLabsProvider
+2025-11-17 15:17:58,041 - modules.task_learning.test_selection_optimizer - INFO -  Registered: SecurityHeadersProvider
+2025-11-17 15:17:58,041 - modules.task_learning.test_selection_optimizer - INFO -  Registered: MozillaObservatoryProvider
+2025-11-17 15:17:58,041 - modules.task_learning.test_selection_optimizer - INFO -  4 test providers available
+2025-11-17 15:17:58,041 - __main__ - INFO -  Task-learning ready
+2025-11-17 15:17:58,041 - __main__ - INFO - 
+[SETUP] Initializing evaluation modules...
+2025-11-17 15:17:58,041 - __main__ - INFO -  Evaluation ready
+2025-11-17 15:17:58,041 - __main__ - INFO - 
+[SETUP] Initializing orchestration modules...
+2025-11-17 15:17:58,041 - modules.data_collection.threat_intel_collector - INFO - Background CVE enrichment worker started
+2025-11-17 15:17:58,041 - modules.task_learning.test_selection_optimizer - INFO - Initializing test providers...
+2025-11-17 15:17:58,073 - modules.task_learning.test_selection_optimizer - INFO -  OWASP ZAP is available
+2025-11-17 15:17:58,073 - modules.task_learning.test_selection_optimizer - INFO -  Registered: OWASPZAPProvider
+2025-11-17 15:17:58,073 - modules.task_learning.test_selection_optimizer - INFO -  Registered: SSLLabsProvider
+2025-11-17 15:17:58,073 - modules.task_learning.test_selection_optimizer - INFO -  Registered: SecurityHeadersProvider
+2025-11-17 15:17:58,073 - modules.task_learning.test_selection_optimizer - INFO -  Registered: MozillaObservatoryProvider
+2025-11-17 15:17:58,073 - modules.task_learning.test_selection_optimizer - INFO -  4 test providers available
+2025-11-17 15:17:58,073 - modules.orchestration.system_orchestrator - INFO -  Dynamic test orchestrator initialized
+2025-11-17 15:17:58,073 - modules.orchestration.system_orchestrator - INFO - Available test providers: 4
+2025-11-17 15:17:58,073 - modules.orchestration.system_orchestrator - INFO -    OWASPZAP: sql_injection, xss, csrf...
+2025-11-17 15:17:58,073 - modules.orchestration.system_orchestrator - INFO -    SSLLabs: ssl_tls_configuration, weak_encryption, certificate_validation...
+2025-11-17 15:17:58,073 - modules.orchestration.system_orchestrator - INFO -    SecurityHeaders: security_headers, security_misconfiguration...
+2025-11-17 15:17:58,073 - modules.orchestration.system_orchestrator - INFO -    MozillaObservatory: security_headers, content_security_policy, cookies...
+2025-11-17 15:17:58,073 - modules.orchestration.system_orchestrator - INFO - System Orchestrator initialized with continuous learning
+2025-11-17 15:17:58,080 - __main__ - INFO -  Orchestration ready (with continuous learning)
+2025-11-17 15:17:58,080 - __main__ - INFO - 
+[SETUP] Initializing extended database schema...
+2025-11-17 15:17:58,080 - __main__ - INFO -  Database schema ready
+2025-11-17 15:17:58,080 - __main__ - INFO - 
+ System initialized successfully!
+2025-11-17 15:17:58,080 - __main__ - INFO - ================================================================================
+
+2025-11-17 15:17:58,080 - __main__ - INFO - 
+
+================================================================================
+THREAT LEARNING SYSTEM - STATUS REPORT
+================================================================================
+
+System Information:
+  Status:  ACTIVE
+  Timestamp: 2025-11-17 15:17:58
+  
+Module Status:
+   Data Collection
+   Meta-Learning (Adaptive Feedback Weighting)
+   Task-Learning (Risk Prediction, Test Optimization)
+   Evaluation
+   Orchestration (Continuous Learning)
+
+Continuous Learning Status:
+  Total Cycles: 0
+  Avg Outcome Quality: 0.000
+  Avg Drift Score: 0.000
+  Retraining Count: 0
+  Prediction Accuracy: 0.0%
+
+Current Feedback Weights:
+  test_results        : 0.2500
+  threat_intel        : 0.2500
+  remediation         : 0.2500
+  environment         : 0.2500
+
+Key Features:
+   Application-based risk features (not CVE-based)
+   Drift detection with actual variance
+   Test results feedback integration
+   Adaptive multi-source feedback fusion
+   Automated retraining decisions
+   Temporal validation (prevents overfitting)
+   SMOTE for class imbalance
+   Comprehensive logging and monitoring
+
+Paper 3 Compliance:
+   Continuous Learning
+   Feedback-Driven
+   Self-Improving
+   Closed-Loop
+
+================================================================================
+
+2025-11-17 15:17:58,080 - __main__ - INFO - 
+================================================================================
+2025-11-17 15:17:58,080 - __main__ - INFO - TRAINING MODELS WITH REAL-WORLD DATA
+2025-11-17 15:17:58,080 - __main__ - INFO - ================================================================================
+
+2025-11-17 15:17:58,080 - modules.task_learning.risk_predictor - INFO - ================================================================================
+2025-11-17 15:17:58,080 - modules.task_learning.risk_predictor - INFO - TRAINING WITH REAL-WORLD VULNERABILITY DATA (OVERFITTING FIXES)
+2025-11-17 15:17:58,080 - modules.task_learning.risk_predictor - INFO - ================================================================================
+2025-11-17 15:17:58,080 - modules.task_learning.risk_predictor - INFO - Fetching real vulnerability data (last 90 days)...
+2025-11-17 15:17:58,080 - modules.task_learning.risk_predictor - INFO -   Fetching NVD batch: 0-2000
+2025-11-17 15:17:59,682 - modules.task_learning.risk_predictor - INFO -     Parsed: 1631 | Failed: 369 | Total available: 12478
+2025-11-17 15:18:05,692 - modules.task_learning.risk_predictor - INFO -   Fetching NVD batch: 2000-4000
+2025-11-17 15:18:07,334 - modules.task_learning.risk_predictor - INFO -     Parsed: 3043 | Failed: 957 | Total available: 12478
+2025-11-17 15:18:13,347 - modules.task_learning.risk_predictor - INFO -   Fetching NVD batch: 4000-6000
+2025-11-17 15:18:15,111 - modules.task_learning.risk_predictor - INFO -     Parsed: 4518 | Failed: 1482 | Total available: 12478
+2025-11-17 15:18:21,112 - modules.task_learning.risk_predictor - INFO -   Fetching NVD batch: 6000-8000
+2025-11-17 15:18:23,094 - modules.task_learning.risk_predictor - INFO -     Parsed: 5883 | Failed: 2117 | Total available: 12478
+2025-11-17 15:18:29,095 - modules.task_learning.risk_predictor - INFO -   Fetching NVD batch: 8000-10000
+2025-11-17 15:18:30,946 - modules.task_learning.risk_predictor - INFO -     Parsed: 7534 | Failed: 2466 | Total available: 12478
+2025-11-17 15:18:36,950 - modules.task_learning.risk_predictor - INFO -   Fetching NVD batch: 10000-12000
+2025-11-17 15:18:38,681 - modules.task_learning.risk_predictor - INFO -     Parsed: 9225 | Failed: 2775 | Total available: 12478
+2025-11-17 15:18:44,687 - modules.task_learning.risk_predictor - INFO -   Fetching NVD batch: 12000-14000
+2025-11-17 15:18:45,957 - modules.task_learning.risk_predictor - INFO -     Parsed: 9581 | Failed: 2897 | Total available: 12478
+2025-11-17 15:18:45,957 - modules.task_learning.risk_predictor - INFO -   Successfully parsed 9581 vulnerabilities (failed to parse 2897)
+2025-11-17 15:18:45,957 - modules.task_learning.risk_predictor - INFO -   Fetching EPSS scores...
+2025-11-17 15:18:46,292 - modules.task_learning.risk_predictor - INFO -     Fetched 100 EPSS scores
+2025-11-17 15:18:46,292 - modules.task_learning.risk_predictor - INFO -   Fetching KEV catalog...
+2025-11-17 15:18:46,611 - modules.task_learning.risk_predictor - INFO -     Fetched 1460 known exploited CVEs
+2025-11-17 15:18:46,670 - modules.task_learning.risk_predictor - INFO -  Fetched 9581 real vulnerabilities
+2025-11-17 15:18:46,676 - modules.task_learning.risk_predictor - INFO - 
+Class distribution:
+2025-11-17 15:18:46,676 - modules.task_learning.risk_predictor - INFO -   High Risk (1): 4836 (50.5%)
+2025-11-17 15:18:46,676 - modules.task_learning.risk_predictor - INFO -   Low Risk (0): 4745 (49.5%)
+2025-11-17 15:18:46,676 - modules.task_learning.risk_predictor - INFO - 
+[DATA LEAKAGE CHECK]
+2025-11-17 15:18:46,676 - modules.task_learning.risk_predictor - INFO -    Strong correlation: cvss_base_score = 0.764
+2025-11-17 15:18:46,676 - modules.task_learning.risk_predictor - INFO -  Label leakage check complete
+2025-11-17 15:18:46,676 - modules.task_learning.risk_predictor - INFO - 
+[TEMPORAL VALIDATION] Splitting by time...
+2025-11-17 15:18:46,676 - modules.task_learning.risk_predictor - INFO - Training set: 7664 samples (older data)
+2025-11-17 15:18:46,676 - modules.task_learning.risk_predictor - INFO - Test set: 1917 samples (newer data)
+2025-11-17 15:18:46,676 - modules.task_learning.risk_predictor - INFO - 
+[HANDLING CLASS IMBALANCE]
+2025-11-17 15:18:46,676 - modules.task_learning.risk_predictor - INFO - Before SMOTE - Train: High=3960, Low=3704
+2025-11-17 15:18:46,707 - modules.task_learning.risk_predictor - INFO - After SMOTE  - Train: High=3960, Low=3960
+2025-11-17 15:18:46,707 - modules.task_learning.risk_predictor - INFO - 
+[TRAINING GRADIENT BOOSTING]
+2025-11-17 15:18:46,901 - modules.task_learning.risk_predictor - INFO - ================================================================================
+2025-11-17 15:18:46,901 - modules.task_learning.risk_predictor - INFO - MODEL PERFORMANCE - Temporal Validation
+2025-11-17 15:18:46,901 - modules.task_learning.risk_predictor - INFO - ================================================================================
+2025-11-17 15:18:46,901 - modules.task_learning.risk_predictor - INFO - Accuracy:  0.9598
+2025-11-17 15:18:46,901 - modules.task_learning.risk_predictor - INFO - Precision: 0.9405
+2025-11-17 15:18:46,901 - modules.task_learning.risk_predictor - INFO - Recall:    0.9737
+2025-11-17 15:18:46,901 - modules.task_learning.risk_predictor - INFO - F1-Score:  0.9568
+2025-11-17 15:18:46,901 - modules.task_learning.risk_predictor - INFO - AUC-ROC:   0.9918
+2025-11-17 15:18:46,901 - modules.task_learning.risk_predictor - INFO - 
+Confusion Matrix:
+2025-11-17 15:18:46,901 - modules.task_learning.risk_predictor - INFO - [[987  54]
+ [ 23 853]]
+2025-11-17 15:18:46,901 - modules.task_learning.risk_predictor - INFO -   TN=987, FP=54, FN=23, TP=853
+2025-11-17 15:18:46,901 - modules.task_learning.risk_predictor - INFO - 
+Classification Report:
+2025-11-17 15:18:46,901 - modules.task_learning.risk_predictor - INFO -               precision    recall  f1-score   support
+
+    Low Risk       0.98      0.95      0.96      1041
+   High Risk       0.94      0.97      0.96       876
+
+    accuracy                           0.96      1917
+   macro avg       0.96      0.96      0.96      1917
+weighted avg       0.96      0.96      0.96      1917
+
+2025-11-17 15:18:46,901 - modules.task_learning.risk_predictor - INFO - 
+[FEATURE IMPORTANCE]
+2025-11-17 15:18:46,901 - modules.task_learning.risk_predictor - INFO -    1. cvss_base_score               : 0.5759
+2025-11-17 15:18:46,901 - modules.task_learning.risk_predictor - INFO -    2. integrity_impact              : 0.1403
+2025-11-17 15:18:46,901 - modules.task_learning.risk_predictor - INFO -    3. cvss_impact                   : 0.1222
+2025-11-17 15:18:46,901 - modules.task_learning.risk_predictor - INFO -    4. availability_impact           : 0.0696
+2025-11-17 15:18:46,901 - modules.task_learning.risk_predictor - INFO -    5. cvss_exploitability           : 0.0597
+2025-11-17 15:18:46,914 - modules.task_learning.risk_predictor - INFO -    6. confidentiality_impact        : 0.0154
+2025-11-17 15:18:46,914 - modules.task_learning.risk_predictor - INFO -    7. vulnerability_age_days        : 0.0060
+2025-11-17 15:18:46,914 - modules.task_learning.risk_predictor - INFO -    8. privileges_required_none      : 0.0046
+2025-11-17 15:18:46,914 - modules.task_learning.risk_predictor - INFO -    9. is_remotely_exploitable       : 0.0032
+2025-11-17 15:18:46,914 - modules.task_learning.risk_predictor - INFO -   10. requires_user_interaction     : 0.0022
+2025-11-17 15:18:46,914 - modules.task_learning.risk_predictor - INFO -   11. complexity_low                : 0.0008
+2025-11-17 15:18:46,914 - modules.task_learning.risk_predictor - INFO -   12. epss_score                    : 0.0001
+2025-11-17 15:18:46,914 - modules.task_learning.risk_predictor - INFO -   13. vendor_response_time_days     : 0.0000
+2025-11-17 15:18:46,914 - modules.task_learning.risk_predictor - INFO -  Model saved to disk
+2025-11-17 15:18:46,930 - __main__ - INFO -  Risk predictor trained successfully
+2025-11-17 15:18:46,930 - __main__ - INFO - 
+[EVALUATION] Evaluating trained model...
+2025-11-17 15:18:46,930 - modules.task_learning.risk_predictor - INFO - Fetching real vulnerability data (last 90 days)...
+2025-11-17 15:18:46,930 - modules.task_learning.risk_predictor - INFO -   Fetching NVD batch: 0-2000
+2025-11-17 15:18:48,763 - modules.task_learning.risk_predictor - INFO -     Parsed: 1631 | Failed: 369 | Total available: 12478
+2025-11-17 15:18:54,778 - modules.task_learning.risk_predictor - INFO -   Successfully parsed 1631 vulnerabilities (failed to parse 369)
+2025-11-17 15:18:54,784 - modules.task_learning.risk_predictor - INFO -   Fetching EPSS scores...
+2025-11-17 15:18:55,088 - modules.task_learning.risk_predictor - INFO -     Fetched 100 EPSS scores
+2025-11-17 15:18:55,088 - modules.task_learning.risk_predictor - INFO -   Fetching KEV catalog...
+2025-11-17 15:18:55,403 - modules.task_learning.risk_predictor - INFO -     Fetched 1460 known exploited CVEs
+2025-11-17 15:18:55,406 - modules.task_learning.risk_predictor - INFO -  Fetched 500 real vulnerabilities
+2025-11-17 15:18:55,412 - __main__ - INFO - 
+[EVALUATION] Model Performance on Test Data:
+2025-11-17 15:18:55,412 - __main__ - INFO -   Accuracy:  0.9180
+2025-11-17 15:18:55,412 - __main__ - INFO -   Precision: 0.9735
+2025-11-17 15:18:55,412 - __main__ - INFO -   Recall:    0.8832
+2025-11-17 15:18:55,412 - __main__ - INFO -   F1-Score:  0.9261
+2025-11-17 15:18:55,412 - __main__ - INFO -   AUC-ROC:   0.9783
+2025-11-17 15:18:55,412 - __main__ - INFO - 
+[EXECUTION] Starting complete learning cycle...
+2025-11-17 15:18:55,418 - __main__ - INFO - 
+================================================================================
+2025-11-17 15:18:55,418 - __main__ - INFO - RUNNING COMPLETE LEARNING CYCLE
+2025-11-17 15:18:55,418 - __main__ - INFO - Target: http://chatgpt.com
+2025-11-17 15:18:55,418 - __main__ - INFO - ================================================================================
+
+2025-11-17 15:18:55,418 - modules.orchestration.system_orchestrator - INFO - 
+================================================================================
+2025-11-17 15:18:55,418 - modules.orchestration.system_orchestrator - INFO - ORCHESTRATOR: Running Complete Learning Cycle
+2025-11-17 15:18:55,418 - modules.orchestration.system_orchestrator - INFO - ================================================================================
+2025-11-17 15:18:55,418 - modules.orchestration.system_orchestrator - INFO - 
+[STAGE 1/8] Collecting environment data...
+2025-11-17 15:18:55,418 - modules.data_collection.environment_monitor - INFO - Starting environment scan for http://chatgpt.com
+2025-11-17 15:18:55,418 - modules.data_collection.environment_monitor - INFO - Resolving DNS for chatgpt.com...
+2025-11-17 15:18:55,418 - modules.data_collection.environment_monitor - INFO -  Resolved chatgpt.com  172.64.155.209
+2025-11-17 15:18:55,418 - modules.data_collection.environment_monitor - INFO - Scanning common ports...
+2025-11-17 15:18:58,471 - modules.data_collection.environment_monitor - INFO -    Port 80 (HTTP) is OPEN
+2025-11-17 15:18:58,503 - modules.data_collection.environment_monitor - INFO -    Port 443 (HTTPS) is OPEN
+2025-11-17 15:19:01,561 - modules.data_collection.environment_monitor - INFO -    Port 8080 (HTTP-ALT) is OPEN
+2025-11-17 15:19:01,577 - modules.data_collection.environment_monitor - INFO -    Port 8443 (HTTPS-ALT) is OPEN
+2025-11-17 15:19:01,577 - modules.data_collection.environment_monitor - INFO - Analyzing HTTP headers...
+2025-11-17 15:19:01,769 - modules.data_collection.environment_monitor - INFO -    Server: cloudflare
+2025-11-17 15:19:01,769 - modules.data_collection.environment_monitor - INFO - Detecting library versions...
+2025-11-17 15:19:01,769 - modules.data_collection.environment_monitor - INFO -  Environment scan completed in 6.35s
+2025-11-17 15:19:01,769 - modules.orchestration.system_orchestrator - INFO - [STAGE 2/8] Collecting threat intelligence...
+2025-11-17 15:19:01,769 - modules.data_collection.threat_intel_collector - INFO - Collecting threats for target: http://chatgpt.com
+2025-11-17 15:19:01,769 - modules.data_collection.threat_intel_collector - INFO -   Fetching recent CVEs...
+2025-11-17 15:19:01,769 - modules.data_collection.threat_intel_collector - INFO - Fetching CVEs from last 24 hours from NVD API
+2025-11-17 15:19:02,902 - modules.data_collection.threat_intel_collector - INFO - Successfully fetched 100 CVEs from NVD
+2025-11-17 15:19:02,902 - modules.data_collection.threat_intel_collector - INFO -   Fetching trending attacks...
+2025-11-17 15:19:02,902 - modules.data_collection.threat_intel_collector - INFO - Fetching real-time trending attacks from authentic APIs...
+2025-11-17 15:19:02,902 - modules.data_collection.threat_intel_collector - INFO -   [1/3] Fetching CISA Known Exploited Vulnerabilities...
+2025-11-17 15:19:03,219 - modules.data_collection.threat_intel_collector - INFO - Fetched 1460 entries from CISA KEV
+2025-11-17 15:19:03,225 - modules.data_collection.threat_intel_collector - INFO -      Queuing 2 CVEs for background enrichment
+2025-11-17 15:19:03,225 - modules.data_collection.threat_intel_collector - INFO -      Using 58 enriched, 2 pending enrichment
+2025-11-17 15:19:03,225 - modules.data_collection.threat_intel_collector - INFO -      Found 60 actively exploited vulnerabilities
+2025-11-17 15:19:03,225 - modules.data_collection.threat_intel_collector - INFO -   [2/3] Fetching CVE Trends (social media trending)...
+2025-11-17 15:19:04,059 - modules.data_collection.threat_intel_collector - INFO -      Found 0 trending CVEs
+2025-11-17 15:19:04,059 - modules.data_collection.threat_intel_collector - INFO -   [3/3] Fetching recent critical CVEs from NVD...
+2025-11-17 15:19:08,754 - modules.data_collection.threat_intel_collector - INFO - Successfully fetched 12 critical/high CVEs from NVD
+2025-11-17 15:19:08,754 - modules.data_collection.threat_intel_collector - INFO -      Found 12 recent critical CVEs
+2025-11-17 15:19:08,760 - modules.data_collection.threat_intel_collector - INFO - 
+ Total: 14 trending attack patterns identified
+2025-11-17 15:19:08,760 - modules.data_collection.threat_intel_collector - INFO -  Collected threats: 100 CVEs, 4 critical, 32 high, 14 trending attack patterns
+2025-11-17 15:19:08,760 - modules.orchestration.system_orchestrator - INFO - [STAGE 3/8] Detecting concept drift...
+2025-11-17 15:19:08,760 - modules.meta_learning.drift_detection - INFO - Extracted metrics: {'vulnerability_metrics': {'critical': 4, 'high': 32, 'medium': 43, 'cves_total': 100, 'avg_cvss': 6.012658227848101}, 'service_metrics': {'service_count': 4, 'open_ports': 0, 'web_services': 4}, 'threat_metrics': {'high_severity': 32, 'cves': 100, 'threat_score': 0.6}, 'environment_metrics': {'open_ports_count': 4, 'services_count': 4, 'frameworks_count': 0, 'missing_headers_count': 0, 'waf_present': 0.0}}
+2025-11-17 15:19:08,760 - modules.meta_learning.drift_detection - WARNING - Insufficient samples for drift detection: 1 < 2
+2025-11-17 15:19:08,760 - modules.orchestration.system_orchestrator - INFO - [STAGE 4/8] Predicting vulnerability risk...
+2025-11-17 15:19:08,760 - modules.task_learning.risk_predictor - INFO - Predicted risk for http://chatgpt.com: Low (score: 0.001)
+2025-11-17 15:19:08,760 - modules.orchestration.system_orchestrator - INFO - Initial Risk Assessment: Low (score: 0.001)
+2025-11-17 15:19:08,760 - modules.orchestration.system_orchestrator - INFO - [STAGE 5/8] Selecting tests dynamically...
+2025-11-17 15:19:08,760 - modules.orchestration.system_orchestrator - INFO - Using dynamic test providers (free online tools)
+2025-11-17 15:19:08,760 - modules.orchestration.system_orchestrator - INFO - [STAGE 6/8] Executing security tests...
+2025-11-17 15:19:08,760 - modules.orchestration.system_orchestrator - INFO - Executing tests via dynamic test orchestrator...
+2025-11-17 15:19:08,760 - modules.orchestration.system_orchestrator - INFO - Executing dynamic tests with free online tools...
+2025-11-17 15:19:08,760 - modules.task_learning.test_selection_optimizer - INFO - Executing dynamic tests for http://chatgpt.com
+2025-11-17 15:19:08,760 - modules.task_learning.test_selection_optimizer - INFO -   Risk: 0.001, Drift: 0.000
+2025-11-17 15:19:08,760 - modules.task_learning.test_selection_optimizer - INFO - Running MozillaObservatory...
+2025-11-17 15:19:08,760 - modules.task_learning.test_selection_optimizer - INFO - Starting Mozilla Observatory scan on chatgpt.com
+2025-11-17 15:19:09,375 - modules.task_learning.test_selection_optimizer - WARNING - Observatory returned status 502: 
+<html><head>
+<meta http-equiv="content-type" content="text/html;charset=utf-8">
+<title>502 Server Error</title>
+</head>
+<body text=#000000 bgcolor=#ffffff>
+<h1>Error: Server Error</h1>
+<h2>The server
+2025-11-17 15:19:09,375 - modules.task_learning.test_selection_optimizer - INFO - Running SSLLabs...
+2025-11-17 15:19:09,375 - modules.task_learning.test_selection_optimizer - INFO - Starting SSL Labs analysis on chatgpt.com
+2025-11-17 15:19:11,329 - modules.task_learning.test_selection_optimizer - INFO -  SSL Labs scan completed: 0 findings
+2025-11-17 15:19:11,329 - modules.task_learning.test_selection_optimizer - INFO - Running SecurityHeaders...
+2025-11-17 15:19:11,329 - modules.task_learning.test_selection_optimizer - INFO - Analyzing security headers for http://chatgpt.com
+2025-11-17 15:19:11,785 - modules.task_learning.test_selection_optimizer - INFO -  Security headers check completed: 2 issues
+2025-11-17 15:19:11,785 - modules.task_learning.test_selection_optimizer - INFO -  Dynamic testing completed:
+2025-11-17 15:19:11,785 - modules.task_learning.test_selection_optimizer - INFO -   Providers used: 3
+2025-11-17 15:19:11,785 - modules.task_learning.test_selection_optimizer - INFO -   Total findings: 2
+2025-11-17 15:19:11,785 - modules.orchestration.system_orchestrator - INFO -  Dynamic tests completed:
+2025-11-17 15:19:11,785 - modules.orchestration.system_orchestrator - INFO -   Providers: MozillaObservatory, SSLLabs, SecurityHeaders
+2025-11-17 15:19:11,785 - modules.orchestration.system_orchestrator - INFO -   Findings: 0 critical, 1 high, 0 medium
+2025-11-17 15:19:11,785 - modules.orchestration.system_orchestrator - INFO - [STAGE 7/8] Integrating test feedback into risk assessment...
+2025-11-17 15:19:11,785 - modules.orchestration.system_orchestrator - INFO - Risk adjustment details:
+2025-11-17 15:19:11,785 - modules.orchestration.system_orchestrator - INFO -   Initial prediction: 0.001
+2025-11-17 15:19:11,785 - modules.orchestration.system_orchestrator - INFO -   Findings-based risk: 0.650
+2025-11-17 15:19:11,785 - modules.orchestration.system_orchestrator - INFO -   Weighted combination: 0.455
+2025-11-17 15:19:11,785 - modules.orchestration.system_orchestrator - INFO -   Findings breakdown: 0 critical, 1 high, 0 medium, 1 low
+2025-11-17 15:19:11,785 - modules.orchestration.system_orchestrator - INFO -  Risk adjusted: Medium (0.455)
+2025-11-17 15:19:11,785 - modules.orchestration.system_orchestrator - INFO -   Change: 0.001 to 0.455 ( +0.454)
+2025-11-17 15:19:11,785 - modules.orchestration.system_orchestrator - INFO - [STAGE 8/8] Running continuous learning cycle...
+2025-11-17 15:19:11,785 - modules.orchestration.system_orchestrator - INFO - 
+--------------------------------------------------------------------------------
+2025-11-17 15:19:11,785 - modules.orchestration.system_orchestrator - INFO - CONTINUOUS LEARNING CYCLE
+2025-11-17 15:19:11,785 - modules.orchestration.system_orchestrator - INFO - --------------------------------------------------------------------------------
+2025-11-17 15:19:11,800 - modules.orchestration.system_orchestrator - INFO - 
+  Outcome Quality Breakdown:
+2025-11-17 15:19:11,800 - modules.orchestration.system_orchestrator - INFO -     prediction     : 0.500 (weight: 0.30)
+2025-11-17 15:19:11,800 - modules.orchestration.system_orchestrator - INFO -     test_results   : 1.000 (weight: 0.25)
+2025-11-17 15:19:11,800 - modules.orchestration.system_orchestrator - INFO -     threat_intel   : 1.000 (weight: 0.20)
+2025-11-17 15:19:11,800 - modules.orchestration.system_orchestrator - INFO -     remediation    : 0.500 (weight: 0.15)
+2025-11-17 15:19:11,800 - modules.orchestration.system_orchestrator - INFO -     environment    : 1.000 (weight: 0.10)
+2025-11-17 15:19:11,800 - modules.orchestration.system_orchestrator - INFO - 
+Feedback Analysis:
+2025-11-17 15:19:11,800 - modules.orchestration.system_orchestrator - INFO -   Predicted Risk: Medium
+2025-11-17 15:19:11,800 - modules.orchestration.system_orchestrator - INFO -   Actual Severity: HIGH
+2025-11-17 15:19:11,800 - modules.orchestration.system_orchestrator - INFO -   Outcome Quality: 0.775
+2025-11-17 15:19:11,800 - modules.orchestration.system_orchestrator - INFO - 
+Updating feedback source weights...
+2025-11-17 15:19:11,800 - modules.meta_learning.adaptive_feedback_weighting - INFO - [OK] Updated feedback weights using single sample. Quality: 0.775
+2025-11-17 15:19:11,800 - modules.meta_learning.adaptive_feedback_weighting - INFO - Current weights:
+2025-11-17 15:19:11,800 - modules.meta_learning.adaptive_feedback_weighting - INFO -   test_results: 0.2338
+2025-11-17 15:19:11,800 - modules.meta_learning.adaptive_feedback_weighting - INFO -   threat_intel: 0.2561
+2025-11-17 15:19:11,800 - modules.meta_learning.adaptive_feedback_weighting - INFO -   remediation: 0.2459
+2025-11-17 15:19:11,800 - modules.meta_learning.adaptive_feedback_weighting - INFO -   environment: 0.2642
+2025-11-17 15:19:11,816 - modules.orchestration.system_orchestrator - INFO - Current feedback weights:
+2025-11-17 15:19:11,816 - modules.orchestration.system_orchestrator - INFO -   test_results: 0.2338
+2025-11-17 15:19:11,816 - modules.orchestration.system_orchestrator - INFO -   threat_intel: 0.2561
+2025-11-17 15:19:11,816 - modules.orchestration.system_orchestrator - INFO -   remediation: 0.2459
+2025-11-17 15:19:11,816 - modules.orchestration.system_orchestrator - INFO -   environment: 0.2642
+2025-11-17 15:19:11,816 - modules.orchestration.system_orchestrator - INFO - 
+ Retraining Decision Analysis:
+2025-11-17 15:19:11,816 - modules.orchestration.system_orchestrator - INFO -   Drift: 0.000 (threshold: 0.4)
+2025-11-17 15:19:11,816 - modules.orchestration.system_orchestrator - INFO -   Prediction error: True (significant: False)
+2025-11-17 15:19:11,816 - modules.orchestration.system_orchestrator - INFO -   Outcome quality: 0.775 (threshold: 0.6)
+2025-11-17 15:19:11,816 - modules.orchestration.system_orchestrator - INFO -   False positive rate: 0/2
+2025-11-17 15:19:11,816 - modules.orchestration.system_orchestrator - INFO -   Consistent errors: False
+2025-11-17 15:19:11,816 - modules.orchestration.system_orchestrator - INFO -   Decision:  SKIP
+2025-11-17 15:19:11,816 - modules.orchestration.system_orchestrator - INFO - 
+ Models stable - no retraining needed
+2025-11-17 15:19:11,816 - modules.orchestration.system_orchestrator - INFO - 
+================================================================================
+2025-11-17 15:19:11,816 - modules.orchestration.system_orchestrator - INFO - ORCHESTRATOR: Learning Cycle Complete
+2025-11-17 15:19:11,816 - modules.orchestration.system_orchestrator - INFO - ================================================================================
+2025-11-17 15:19:11,816 - __main__ - INFO - 
+================================================================================
+2025-11-17 15:19:11,816 - __main__ - INFO -  CYCLE COMPLETED SUCCESSFULLY
+2025-11-17 15:19:11,816 - __main__ - INFO - ================================================================================
+2025-11-17 15:19:11,816 - __main__ - INFO - Execution time: 16.40s
+2025-11-17 15:19:11,816 - __main__ - INFO - Risk: Medium (0.455)
+2025-11-17 15:19:11,816 - __main__ - INFO - Drift: STABLE (0.000)
+2025-11-17 15:19:11,816 - __main__ - INFO - Tests: 3
+2025-11-17 15:19:11,816 - __main__ - INFO - Findings: 0 critical, 1 high
+2025-11-17 15:19:11,816 - __main__ - INFO - Learning:  Skipped
+2025-11-17 15:19:11,816 - __main__ - INFO - 
+================================================================================
+2025-11-17 15:19:11,816 - __main__ - INFO - ASSESSMENT COMPLETE
+2025-11-17 15:19:11,816 - __main__ - INFO - ================================================================================
+2025-11-17 15:19:11,816 - __main__ - INFO - 
+================================================================================
+2025-11-17 15:19:11,816 - __main__ - INFO - RESULTS SUMMARY
+2025-11-17 15:19:11,816 - __main__ - INFO - ================================================================================
+2025-11-17 15:19:11,816 - __main__ - INFO - Target: http://chatgpt.com
+2025-11-17 15:19:11,816 - __main__ - INFO - Execution Time: 16.40s
+2025-11-17 15:19:11,816 - __main__ - INFO - 
+Risk Assessment:
+2025-11-17 15:19:11,816 - __main__ - INFO -   Level: Medium
+2025-11-17 15:19:11,816 - __main__ - INFO -   Score: 0.4554
+2025-11-17 15:19:11,816 - __main__ - INFO -   Adjustment: 0.0012 to 0.4554
+2025-11-17 15:19:11,816 - __main__ - INFO - 
+Drift Analysis:
+2025-11-17 15:19:11,816 - __main__ - INFO -   Severity: STABLE
+2025-11-17 15:19:11,816 - __main__ - INFO -   Score: 0.0000
+2025-11-17 15:19:11,816 - __main__ - INFO - 
+Security Findings:
+2025-11-17 15:19:11,816 - __main__ - INFO -   Critical: 0
+2025-11-17 15:19:11,816 - __main__ - INFO -   High: 1
+2025-11-17 15:19:11,816 - __main__ - INFO -   Medium: 0
+2025-11-17 15:19:11,816 - __main__ - INFO -   Total: 2
+2025-11-17 15:19:11,816 - __main__ - INFO - 
+Continuous Learning:
+2025-11-17 15:19:11,816 - __main__ - INFO -   Triggered: NO 
+2025-11-17 15:19:11,816 - __main__ - INFO -   Feedback Quality: 0.690
+2025-11-17 15:19:11,816 - __main__ - INFO - ================================================================================
+
+2025-11-17 15:19:11,816 - __main__ - INFO - 
+================================================================================
+2025-11-17 15:19:11,816 - __main__ - INFO - Shutting down Threat Learning System...
+2025-11-17 15:19:11,816 - __main__ - INFO - ================================================================================
+2025-11-17 15:19:11,816 - modules.data_collection.threat_intel_collector - INFO - Saving enrichment cache before shutdown...
+2025-11-17 15:19:11,816 - modules.data_collection.threat_intel_collector - INFO - Saved 60 enriched CVE records
+2025-11-17 15:19:11,816 - config.database - INFO - Database connection closed
+2025-11-17 15:19:11,816 - __main__ - INFO -  Database disconnected
+2025-11-17 15:19:11,816 - __main__ - INFO -  System shutdown complete
+2025-11-17 15:19:11,816 - __main__ - INFO - ================================================================================
+
