@@ -115,7 +115,7 @@ class ContinuousLearningPipeline:
             execution_duration = (datetime.now() - start_time).total_seconds()
             report['execution_duration_seconds'] = execution_duration
             
-            # ✅ STORE PIPELINE EXECUTION
+            #  STORE PIPELINE EXECUTION
             self._store_pipeline_execution(report)
             
             logger.info("\n" + "="*80)

@@ -203,7 +203,7 @@ class ContextAwareLearner:
                 datetime.now().isoformat(),
                 "1.0",
                 self.learning_rate,
-                json.dumps({"drift_score": drift_score}),  # ✅ proper JSON
+                json.dumps({"drift_score": drift_score}),  #  proper JSON
             )
 
             self.db.execute_query(query, params)

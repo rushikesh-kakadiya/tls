@@ -54,7 +54,7 @@ class RiskPredictor:
             n_iter_no_change=10,           # NEW: Early stopping patience
             random_state=42
         )
-
+        self.nvd_api_key = "d21532ed-4d82-42a6-bfcd-e313fb8c664e"
         self.scaler = StandardScaler()
         self.is_trained = False
         self.training_metrics = {}
@@ -288,7 +288,11 @@ class RiskPredictor:
                 }
                 
                 logger.info(f"  Fetching NVD batch: {start_index}-{start_index + results_per_page}")
-                response = requests.get(url, params=params, timeout=30)
+                if hasattr(self, 'nvd_api_key') and self.nvd_api_key:
+                    headers = {'apiKey': self.nvd_api_key}
+                else:
+                    headers = {}
+                response = requests.get(url, params=params, headers=headers, timeout=10)
 
                 if response.status_code == 200:
                     data = response.json()

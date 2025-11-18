@@ -103,8 +103,13 @@ class SystemOrchestrator:
             # ============================================================
             # STAGE 3: DETECT DRIFT WITH ACTUAL VARIANCE
             # ============================================================
+            # Replace STAGE 3 in system_orchestrator.py (around line 73-95)
+
+            # ============================================================
+            # STAGE 3: DETECT DRIFT WITH ACTUAL VARIANCE (FIXED)
+            # ============================================================
             logger.info("[STAGE 3/8] Detecting concept drift...")
-            
+
             drift_state = {
                 # Vulnerability metrics
                 'critical_count': threat_data.get('critical_cves', 0),
@@ -120,7 +125,7 @@ class SystemOrchestrator:
                 
                 # Environment metrics
                 'has_remote_ports': any(p in env_data.get('open_ports', []) 
-                                       for p in [80, 443, 8080, 8443]),
+                                    for p in [80, 443, 8080, 8443]),
                 'missing_security_headers': sum(
                     1 for v in env_data.get('security_headers', {}).values()
                     if v == 'Not Set'
@@ -128,14 +133,52 @@ class SystemOrchestrator:
                 'waf_detected': env_data.get('waf_detected', []),
                 'ssl_error': env_data.get('ssl_error', False)
             }
-            
-            drift_result = self.system.drift_detector.compute_drift(drift_state)
+
+            # FIX 1: Load historical samples for THIS SPECIFIC TARGET
+            logger.info(f"Loading drift history for target: {target}")
+            historical_samples = self._load_historical_drift_samples(target, limit=4)
+
+            if historical_samples:
+                logger.info(f" Found {len(historical_samples)} historical samples for {target}")
+                # Replay historical samples to build drift history
+                for i, hist_sample in enumerate(historical_samples, 1):
+                    logger.debug(f"  Replaying sample {i}/{len(historical_samples)}")
+                    # FIX: Pass target parameter!
+                    self.system.drift_detector.compute_drift(hist_sample, target=target)
+            else:
+                logger.warning(f"No historical samples found for {target} - first scan")
+                # Create a synthetic baseline for comparison
+                logger.info("Creating synthetic baseline sample...")
+                baseline_state = drift_state.copy()
+                # Make baseline slightly "safer" than current state
+                baseline_state['critical_count'] = max(0, baseline_state.get('critical_count', 0) - 1)
+                baseline_state['high_count'] = max(0, baseline_state.get('high_count', 0) - 1)
+                baseline_state['medium_count'] = max(0, baseline_state.get('medium_count', 0) - 1)
+                # FIX: Pass target parameter!
+                self.system.drift_detector.compute_drift(baseline_state, target=target)
+                logger.info(f" Baseline sample created for {target}")
+
+            # FIX 2: Now compute drift with current state AND TARGET PARAMETER
+            logger.info(f"Computing drift for current state of {target}...")
+            drift_result = self.system.drift_detector.compute_drift(drift_state, target=target)
             self.state['last_drift'] = drift_result
+
+            # Verify we have enough samples now
+            samples_count = drift_result.get('samples_in_window', 0)
+            if samples_count >= 2:
+                logger.info(f" Drift detection completed with {samples_count} samples")
+                logger.info(f"   Overall Drift: {drift_result.get('overall_drift', 0):.3f}")
+                logger.info(f"   Severity: {drift_result.get('severity', 'UNKNOWN')}")
+            else:
+                logger.error(f" STILL INSUFFICIENT SAMPLES: {samples_count}/2")
+                logger.error("   This should not happen - check drift detector logic")
 
             # Emergency learning trigger for high drift
             if drift_result['severity'] in ['CRITICAL', 'HIGH']:
-                logger.warning(f" High drift detected ({drift_result['severity']})")
+                logger.warning(f"High drift detected ({drift_result['severity']})")
                 self._trigger_emergency_learning()
+
+
 
             # ============================================================
             # STAGE 4: PREDICT RISK WITH APPLICATION FEATURES
@@ -712,14 +755,14 @@ class SystemOrchestrator:
         
         return should_retrain
 
-    def _trigger_emergency_learning(self):
-        """Trigger immediate learning when critical drift detected"""
-        logger.warning(" EMERGENCY LEARNING TRIGGERED (High Drift)")
-        try:
-            self.system.learning_pipeline.execute_pipeline(force=True)
-            logger.info(" Emergency learning completed")
-        except Exception as e:
-            logger.error(f"Emergency learning failed: {str(e)}", exc_info=True)
+    # def _trigger_emergency_learning(self):
+    #     """Trigger immediate learning when critical drift detected"""
+    #     logger.warning(" EMERGENCY LEARNING TRIGGERED (High Drift)")
+    #     try:
+    #         self.system.learning_pipeline.execute_pipeline(force=True)
+    #         logger.info(" Emergency learning completed")
+    #     except Exception as e:
+    #         logger.error(f"Emergency learning failed: {str(e)}", exc_info=True)
 
     def _calculate_cycle_quality(self, drift_result, risk_result, test_results):
         """Calculate overall cycle execution quality"""
@@ -815,4 +858,150 @@ class SystemOrchestrator:
                                    if f.get('retraining_triggered', False)),
             'prediction_accuracy': sum(1 for f in self.feedback_history 
                                       if f['predicted_risk'].lower() == f['actual_severity'].lower()) / len(self.feedback_history)
-        }
+        }    
+    
+    def _load_historical_drift_samples(self, target, limit=4):
+        """
+        Load previous drift samples for this specific target from database
+        Returns list of drift_state dictionaries
+        """
+        try:
+            # Try to load from drift_history table
+            query = """
+                SELECT timestamp, metrics
+                FROM drift_history
+                WHERE target = %s
+                ORDER BY timestamp DESC
+                LIMIT %s
+            """
+            
+            results = self.db.execute_query(query, (target, limit))
+            
+            if not results or len(results) == 0:
+                logger.debug(f"No drift_history records found for {target}")
+                # Fallback: try to load from system_cycles
+                return self._load_drift_samples_from_cycles(target, limit)
+            
+            import json
+            historical_samples = []
+            
+            for row in results:
+                try:
+                    timestamp, metrics_json = row
+                    
+                    # Parse stored metrics
+                    if isinstance(metrics_json, str):
+                        metrics = json.loads(metrics_json)
+                    elif isinstance(metrics_json, dict):
+                        metrics = metrics_json
+                    else:
+                        logger.warning(f"Unexpected metrics type: {type(metrics_json)}")
+                        continue
+                    
+                    # Reconstruct drift_state from stored metrics
+                    vuln_metrics = metrics.get('vulnerability_metrics', {})
+                    env_metrics = metrics.get('environment_metrics', {})
+                    
+                    drift_state = {
+                        'critical_count': vuln_metrics.get('critical', 0),
+                        'high_count': vuln_metrics.get('high', 0),
+                        'medium_count': vuln_metrics.get('medium', 0),
+                        'recent_cves': vuln_metrics.get('cves_total', 0),
+                        'avg_cvss_score': vuln_metrics.get('avg_cvss', 0),
+                        'services': [],
+                        'open_ports': [],
+                        'frameworks': [],
+                        'has_remote_ports': env_metrics.get('open_ports_count', 0) > 0,
+                        'missing_security_headers': env_metrics.get('missing_headers_count', 0),
+                        'waf_detected': env_metrics.get('waf_present', 0) > 0.5,
+                        'ssl_error': False
+                    }
+                    
+                    historical_samples.append(drift_state)
+                    
+                except Exception as e:
+                    logger.warning(f"Failed to parse historical sample: {str(e)}")
+                    continue
+            
+            if historical_samples:
+                logger.info(f" Loaded {len(historical_samples)} drift samples for {target}")
+            
+            return historical_samples
+                
+        except Exception as e:
+            logger.error(f"Failed to load historical drift samples: {str(e)}")
+            return []
+
+    def _load_drift_samples_from_cycles(self, target, limit=4):
+        """
+        Fallback: Load drift samples from system_cycles table
+        """
+        try:
+            query = """
+                SELECT timestamp, drift_score, findings
+                FROM system_cycles
+                WHERE target = %s AND status = 'COMPLETED'
+                ORDER BY timestamp DESC
+                LIMIT %s
+            """
+            
+            results = self.db.execute_query(query, (target, limit))
+            
+            if not results:
+                logger.debug(f"No system_cycles records found for {target}")
+                return []
+            
+            import json
+            historical_samples = []
+            
+            for row in results:
+                try:
+                    timestamp, drift_score, findings_json = row
+                    
+                    # Parse findings
+                    if isinstance(findings_json, str):
+                        findings = json.loads(findings_json)
+                    elif isinstance(findings_json, dict):
+                        findings = findings_json
+                    else:
+                        findings = {}
+                    
+                    # Create approximate drift_state from findings
+                    drift_state = {
+                        'critical_count': findings.get('critical', 0),
+                        'high_count': findings.get('high', 0),
+                        'medium_count': findings.get('medium', 0),
+                        'recent_cves': findings.get('total', 0),
+                        'avg_cvss_score': 0,
+                        'services': [],
+                        'open_ports': [],
+                        'frameworks': [],
+                        'has_remote_ports': True,
+                        'missing_security_headers': 0,
+                        'waf_detected': [],
+                        'ssl_error': False
+                    }
+                    
+                    historical_samples.append(drift_state)
+                    
+                except Exception as e:
+                    logger.warning(f"Failed to parse cycle record: {str(e)}")
+                    continue
+            
+            if historical_samples:
+                logger.info(f" Loaded {len(historical_samples)} samples from cycles for {target}")
+            
+            return historical_samples
+                
+        except Exception as e:
+            logger.error(f"Failed to load from system_cycles: {str(e)}")
+            return []
+
+    def _trigger_emergency_learning(self):
+        """Trigger immediate learning when critical drift detected"""
+        logger.warning(" EMERGENCY LEARNING TRIGGERED (High Drift)")
+        try:
+            self.system.learning_pipeline.execute_pipeline(force=True)
+            logger.info(" Emergency learning completed")
+        except Exception as e:
+            logger.error(f"Emergency learning failed: {str(e)}", exc_info=True)
